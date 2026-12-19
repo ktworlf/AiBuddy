@@ -1,0 +1,6 @@
+{
+  "name": "NEWS BUDDY AI",
+  "description": "Personal AI-powered Hindi and English news briefing assistant with live weather, YouTube trending updates, audio news radio, offline reading, and source transparency.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,28 @@
+{
+  "packageId": "com.newsbuddy.ai",
+  "host": "ais-pre-kumdgifr76oqjub7mmdpds-923495829027.asia-southeast1.run.app",
+  "name": "NEWS BUDDY AI",
+  "launcherName": "News Buddy",
+  "display": "standalone",
+  "themeColor": "#0A0A0C",
+  "themeColorDark": "#0A0A0C",
+  "navigationColor": "#0A0A0C",
+  "navigationColorDark": "#0A0A0C",
+  "backgroundColor": "#F6F6F9",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://ais-pre-kumdgifr76oqjub7mmdpds-923495829027.asia-southeast1.run.app/news-buddy-logo.jpg",
+  "maskableIconUrl": "https://ais-pre-kumdgifr76oqjub7mmdpds-923495829027.asia-southeast1.run.app/news-buddy-logo.jpg",
+  "splashScreenFadeOutDuration": 250,
+  "appVersionName": "2.0.0",
+  "appVersionCode": 2,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "orientation": "portrait-primary",
+  "fingerprints": [],
+  "features": {
+    "locationDelegation": {
+      "enabled": true
+    }
+  }
+}

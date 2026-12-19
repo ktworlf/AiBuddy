@@ -1,0 +1,449 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Fraunces", "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Safe area bottom padding for mobile PWA */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars on horizontal filter rails while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle iOS hairline separator */
+.editorial-rule {
+  border-color: rgba(60, 60, 67, 0.12);
+}
+.dark .editorial-rule {
+  border-color: rgba(84, 84, 88, 0.42);
+}
+
+/* =========================================================================
+ * 3-MODE iOS GLASS DESIGN SYSTEM (controlled via <html data-glass="...">)
+ *   - standard : True iOS solid grouped surfaces (#F2F2F7 / #FFFFFF light,
+ *                #000000 OLED / #1C1C1E elevated dark — zero blur)
+ *   - neutral  : Balanced Apple frosted chrome on bars/pills, crisp cards
+ *   - liquid   : Authentic iOS 26 Liquid Glass with high-saturation blur,
+ *                specular dual-rim highlights, and subtle ambient light mesh
+ * ========================================================================= */
+
+/* True iOS canvas colors for standard & neutral */
+html[data-glass="standard"] body,
+html[data-glass="standard"] .nb-canvas,
+html[data-glass="neutral"] body,
+html[data-glass="neutral"] .nb-canvas {
+  background-color: #f2f2f7;
+}
+html.dark[data-glass="standard"] body,
+html.dark[data-glass="standard"] .nb-canvas,
+html.dark[data-glass="neutral"] body,
+html.dark[data-glass="neutral"] .nb-canvas {
+  background-color: #000000;
+}
+
+/* Subtle refractive ambient backdrop ONLY when data-glass="liquid" */
+html[data-glass="liquid"] body,
+html[data-glass="liquid"] .nb-canvas {
+  background-color: #f2f2f7;
+  background-image:
+    radial-gradient(at 10% 4%, rgba(10, 132, 255, 0.15) 0px, transparent 42%),
+    radial-gradient(at 90% 8%, rgba(255, 55, 95, 0.11) 0px, transparent 38%),
+    radial-gradient(at 52% 94%, rgba(94, 92, 230, 0.10) 0px, transparent 46%);
+  background-attachment: fixed;
+}
+html.dark[data-glass="liquid"] body,
+html.dark[data-glass="liquid"] .nb-canvas {
+  background-color: #000000;
+  background-image:
+    radial-gradient(at 12% 4%, rgba(10, 132, 255, 0.22) 0px, transparent 44%),
+    radial-gradient(at 88% 10%, rgba(255, 55, 95, 0.16) 0px, transparent 40%),
+    radial-gradient(at 50% 92%, rgba(94, 92, 230, 0.14) 0px, transparent 48%);
+  background-attachment: fixed;
+}
+
+/* ---------------- Floating dock / MiniPlayer (.liquid-glass) ------------- */
+
+html[data-glass="standard"] .liquid-glass {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0.5px solid rgba(60, 60, 67, 0.16);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+html.dark[data-glass="standard"] .liquid-glass {
+  background: #1c1c1e;
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+}
+
+html[data-glass="neutral"] .liquid-glass {
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 0.5px solid rgba(60, 60, 67, 0.12);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
+}
+html.dark[data-glass="neutral"] .liquid-glass {
+  background: rgba(28, 28, 30, 0.82);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  backdrop-filter: blur(20px) saturate(145%);
+  border: 0.5px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58), inset 0 0.5px 0 rgba(255, 255, 255, 0.14);
+}
+
+.liquid-glass,
+html[data-glass="liquid"] .liquid-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  -webkit-backdrop-filter: blur(30px) saturate(215%);
+  backdrop-filter: blur(30px) saturate(215%);
+  border: 0.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 16px 38px rgba(0, 0, 0, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.06),
+    inset 0 1.2px 0 rgba(255, 255, 255, 1),
+    inset 0 -0.5px 0 rgba(60, 60, 67, 0.09);
+}
+.dark .liquid-glass,
+html.dark[data-glass="liquid"] .liquid-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(44, 44, 46, 0.68) 0%,
+    rgba(28, 28, 30, 0.52) 100%
+  );
+  -webkit-backdrop-filter: blur(32px) saturate(210%);
+  backdrop-filter: blur(32px) saturate(210%);
+  border: 0.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.72),
+    0 2px 8px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -0.5px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* ---------------- Sticky header & reader bars (.liquid-glass-bar) -------- */
+
+html[data-glass="standard"] .liquid-glass-bar {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: rgba(60, 60, 67, 0.12);
+}
+html.dark[data-glass="standard"] .liquid-glass-bar {
+  background: #1c1c1e;
+  border-color: rgba(84, 84, 88, 0.42);
+}
+
+html[data-glass="neutral"] .liquid-glass-bar {
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-color: rgba(60, 60, 67, 0.1);
+}
+html.dark[data-glass="neutral"] .liquid-glass-bar {
+  background: rgba(28, 28, 30, 0.86);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-color: rgba(84, 84, 88, 0.4);
+}
+
+.liquid-glass-bar,
+html[data-glass="liquid"] .liquid-glass-bar {
+  background: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(28px) saturate(210%);
+  backdrop-filter: blur(28px) saturate(210%);
+  border-color: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 1px 0 rgba(60, 60, 67, 0.08),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.65);
+}
+.dark .liquid-glass-bar,
+html.dark[data-glass="liquid"] .liquid-glass-bar {
+  background: rgba(28, 28, 30, 0.72);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  backdrop-filter: blur(30px) saturate(200%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.5),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* ---------------- Category pills & icon buttons (.liquid-glass-pill) ----- */
+
+html[data-glass="standard"] .liquid-glass-pill {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 0.5px solid rgba(60, 60, 67, 0.14);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+html.dark[data-glass="standard"] .liquid-glass-pill {
+  background: #1c1c1e;
+  border: 0.5px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+}
+
+html[data-glass="neutral"] .liquid-glass-pill {
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  backdrop-filter: blur(12px) saturate(145%);
+  border: 0.5px solid rgba(60, 60, 67, 0.11);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.85);
+}
+html.dark[data-glass="neutral"] .liquid-glass-pill {
+  background: rgba(44, 44, 46, 0.72);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.1);
+}
+
+.liquid-glass-pill,
+html[data-glass="liquid"] .liquid-glass-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.48) 100%
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(205%);
+  backdrop-filter: blur(20px) saturate(205%);
+  border: 0.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+.dark .liquid-glass-pill,
+html.dark[data-glass="liquid"] .liquid-glass-pill {
+  background: linear-gradient(
+    180deg,
+    rgba(58, 58, 62, 0.62) 0%,
+    rgba(28, 28, 30, 0.48) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(195%);
+  backdrop-filter: blur(22px) saturate(195%);
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.45),
+    inset 0 0.8px 0 rgba(255, 255, 255, 0.24);
+}
+
+/* ---------------- iOS Content cards (.editorial-card) -------------------- */
+
+html[data-glass="standard"] .editorial-card,
+html[data-glass="neutral"] .editorial-card {
+  background: #ffffff;
+  border: 0.5px solid rgba(60, 60, 67, 0.1);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.03),
+    0 6px 20px rgba(0, 0, 0, 0.045);
+}
+html.dark[data-glass="standard"] .editorial-card,
+html.dark[data-glass="neutral"] .editorial-card {
+  background: #1c1c1e;
+  border: 0.5px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 8px 26px rgba(0, 0, 0, 0.48),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.08);
+}
+
+.editorial-card,
+html[data-glass="liquid"] .editorial-card {
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(195%);
+  backdrop-filter: blur(24px) saturate(195%);
+  border: 0.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.03),
+    0 10px 30px rgba(0, 0, 0, 0.065),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+.dark .editorial-card,
+html.dark[data-glass="liquid"] .editorial-card {
+  background: linear-gradient(
+    165deg,
+    rgba(36, 36, 38, 0.78) 0%,
+    rgba(22, 22, 24, 0.72) 100%
+  );
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  backdrop-filter: blur(26px) saturate(190%);
+  border: 0.5px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.58),
+    inset 0 0.8px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Tactile iOS card image pill badge (floats inside hero photo) */
+.ios-media-pill {
+  background: rgba(15, 15, 18, 0.54);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+/* Audio waveform animation restricted strictly to active playback */
+@keyframes wavePulse {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.wave-bar {
+  transform-origin: bottom;
+  animation: wavePulse 0.9s ease-in-out infinite;
+}
+
+/* =========================================================================
+ * CHATGPT-STYLE SOFT TOP & BOTTOM SCRIMS (synced to iOS #F2F2F7 / #000000)
+ * ========================================================================= */
+
+.nb-top-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(242, 242, 247, 0.96) 0%,
+    rgba(242, 242, 247, 0.82) 38%,
+    rgba(242, 242, 247, 0.36) 72%,
+    rgba(242, 242, 247, 0) 100%
+  );
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+}
+.dark .nb-top-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.82) 38%,
+    rgba(0, 0, 0, 0.36) 72%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+html[data-glass="liquid"] .nb-top-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(242, 242, 247, 0.88) 0%,
+    rgba(242, 242, 247, 0.66) 42%,
+    rgba(242, 242, 247, 0.2) 76%,
+    rgba(242, 242, 247, 0) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
+  backdrop-filter: blur(16px) saturate(175%);
+}
+html.dark[data-glass="liquid"] .nb-top-scrim {
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.68) 42%,
+    rgba(0, 0, 0, 0.2) 76%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+html[data-glass="standard"] .nb-top-scrim {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.nb-bottom-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(242, 242, 247, 0.96) 0%,
+    rgba(242, 242, 247, 0.8) 40%,
+    rgba(242, 242, 247, 0.34) 72%,
+    rgba(242, 242, 247, 0) 100%
+  );
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-mask-image: linear-gradient(to top, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 45%, transparent 100%);
+}
+.dark .nb-bottom-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.82) 40%,
+    rgba(0, 0, 0, 0.34) 72%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+html[data-glass="liquid"] .nb-bottom-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(242, 242, 247, 0.88) 0%,
+    rgba(242, 242, 247, 0.62) 42%,
+    rgba(242, 242, 247, 0.18) 76%,
+    rgba(242, 242, 247, 0) 100%
+  );
+  -webkit-backdrop-filter: blur(16px) saturate(175%);
+  backdrop-filter: blur(16px) saturate(175%);
+}
+html.dark[data-glass="liquid"] .nb-bottom-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.94) 0%,
+    rgba(0, 0, 0, 0.72) 42%,
+    rgba(0, 0, 0, 0.22) 76%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+html[data-glass="standard"] .nb-bottom-scrim {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Soft ambient glow/shadow directly beneath the floating bottom nav capsule */
+.nb-nav-shadow {
+  box-shadow:
+    0 20px 44px -6px rgba(0, 0, 0, 0.22),
+    0 6px 16px -4px rgba(0, 0, 0, 0.14);
+}
+.dark .nb-nav-shadow {
+  box-shadow:
+    0 22px 48px -4px rgba(0, 0, 0, 0.88),
+    0 8px 18px -4px rgba(0, 0, 0, 0.65);
+}
+
